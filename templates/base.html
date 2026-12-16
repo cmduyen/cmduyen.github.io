@@ -15,7 +15,7 @@
       --surface-2: #E6DFD6;
       --border: #DDD5CA;
       --fg: #302D2A;
-      --muted: #766F66;
+      --muted: #5E5850;
       --accent: #9E525E;
       --accent-soft: rgba(158, 82, 94, 0.11);
       --blue: #4D627A;
@@ -37,7 +37,7 @@
         --surface-2: #2A2725;
         --border: #34302C;
         --fg: #DDD8CE;
-        --muted: #8E8880;
+        --muted: #9E978E;
         --accent: #D99CA5;
         --accent-soft: rgba(217, 156, 165, 0.14);
         --blue: #98A9BD;
@@ -323,14 +323,14 @@
   </main>
 
   <footer class="wrap">
-    <span>© {{ now() | date(format="%Y") }} <a href="{{ config.extra.github }}">{{ config.extra.author }}</a></span>
+    <span>© {{ now() | date(format="%Y") }} {{ config.extra.author }} · <a href="{{ config.extra.github }}">GitHub</a></span>
     <span class="footer-right">
       <a href="{{ get_url(path='rss.xml') }}">RSS</a>
       <a href="#top" aria-label="Lên đầu trang">↑</a>
     </span>
   </footer>
 
-  <dialog class="search" id="search-dialog" aria-label="Tìm kiếm">
+  <dialog class="search" id="search-dialog" data-index="{{ get_url(path='search_index.vi.json') }}" aria-label="Tìm kiếm">
     <div class="search-bar">
       <input type="search" id="search-input" placeholder="Tìm bài viết, công cụ..." autocomplete="off">
       <kbd>Esc</kbd>
@@ -338,114 +338,6 @@
     <ul class="search-results" id="search-results"></ul>
   </dialog>
 
-  <script>
-    (function () {
-      var dlg = document.getElementById("search-dialog");
-      var inp = document.getElementById("search-input");
-      var out = document.getElementById("search-results");
-      var idx = null, sel = -1;
-      function load() {
-        if (idx) return Promise.resolve(idx);
-        return fetch("{{ get_url(path='search_index.vi.json') }}")
-          .then(function (r) { return r.json(); })
-          .then(function (d) { idx = d; return d; })
-          .catch(function () { idx = []; return []; });
-      }
-      function mark() {
-        var links = out.querySelectorAll("a");
-        links.forEach(function (a, i) { a.classList.toggle("active", i === sel); });
-        if (links[sel]) links[sel].scrollIntoView({ block: "nearest" });
-      }
-      function render(q) {
-        q = q.trim().toLowerCase();
-        out.innerHTML = "";
-        sel = -1;
-        if (!q || !idx) return;
-        var hits = idx.filter(function (x) {
-          return (x.title && x.title.toLowerCase().indexOf(q) !== -1) ||
-                 (x.description && x.description.toLowerCase().indexOf(q) !== -1);
-        }).slice(0, 10);
-        if (!hits.length) {
-          out.innerHTML = '<li class="search-empty">Không tìm thấy kết quả.</li>';
-          return;
-        }
-        hits.forEach(function (h) {
-          var li = document.createElement("li");
-          var a = document.createElement("a");
-          a.href = h.path || h.url;
-          a.textContent = h.title;
-          li.appendChild(a);
-          out.appendChild(li);
-        });
-        sel = 0;
-        mark();
-      }
-      function openSearch() {
-        dlg.showModal();
-        inp.value = "";
-        out.innerHTML = "";
-        sel = -1;
-        inp.focus();
-        load();
-      }
-      document.getElementById("search-open").addEventListener("click", openSearch);
-      inp.addEventListener("input", function () { load().then(function () { render(inp.value); }); });
-      inp.addEventListener("keydown", function (e) {
-        var links = out.querySelectorAll("a");
-        if (!links.length) return;
-        if (e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % links.length; mark(); }
-        else if (e.key === "ArrowUp") { e.preventDefault(); sel = (sel - 1 + links.length) % links.length; mark(); }
-        else if (e.key === "Enter" && sel >= 0) { e.preventDefault(); location.href = links[sel].href; }
-      });
-      dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-      document.addEventListener("keydown", function (e) {
-        if ((e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) {
-          if (!dlg.open) { e.preventDefault(); openSearch(); }
-        }
-      });
-
-      var path = location.pathname;
-      document.querySelectorAll("header nav a").forEach(function (a) {
-        var p = new URL(a.href).pathname;
-        if (p !== "/" && path.indexOf(p) === 0) a.setAttribute("aria-current", "page");
-      });
-
-      var bar = document.getElementById("progress-bar");
-      if (bar) {
-        window.addEventListener("scroll", function () {
-          var h = document.documentElement.scrollHeight - window.innerHeight;
-          bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + "%" : "0";
-        }, { passive: true });
-      }
-
-      document.querySelectorAll("pre").forEach(function (pre) {
-        var code = pre.querySelector("code");
-        var lang = (code && (code.getAttribute("data-lang") || (code.className.match(/language-(\w+)/) || [])[1])) || "text";
-        var wrap = document.createElement("div");
-        wrap.className = "code-wrap";
-        var head = document.createElement("div");
-        head.className = "code-head";
-        var label = document.createElement("span");
-        label.className = "code-lang";
-        label.textContent = lang;
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "copy-btn";
-        btn.textContent = "Copy";
-        btn.addEventListener("click", function () {
-          navigator.clipboard.writeText((code ? code.innerText : pre.innerText).trim()).then(function () {
-            btn.textContent = "✓ Đã chép";
-            btn.classList.add("copied");
-            setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 1400);
-          });
-        });
-        head.appendChild(label);
-        head.appendChild(btn);
-        pre.parentNode.insertBefore(wrap, pre);
-        wrap.appendChild(head);
-        wrap.appendChild(pre);
-      });
-    })();
-  </script>
+  <script src="{{ get_url(path='app.js') }}" defer></script>
 </body>
 </html>
