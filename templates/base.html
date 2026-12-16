@@ -27,7 +27,6 @@
   <style>
     :root {
       --bg: #F6F4F0;
-      --bg-glass: rgba(246, 244, 240, 0.86);
       --surface: #EDE8E1;
       --surface-2: #E6DFD6;
       --border: #DDD5CA;
@@ -49,7 +48,6 @@
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #191817;
-        --bg-glass: rgba(25, 24, 23, 0.86);
         --surface: #22201E;
         --surface-2: #2A2725;
         --border: #34302C;
@@ -87,14 +85,12 @@
     article p a:hover, article li a:hover { text-decoration-color: var(--accent); }
     a:hover { text-decoration: underline; }
 
-    /* Sticky Glass Header */
+    /* Solid Sticky Header (no see-through text clutter) */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: var(--bg-glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--bg);
       border-bottom: 1px solid var(--border);
     }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; height: 3.75rem; }
@@ -319,6 +315,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="{{ get_url(path='/') }}">{{ config.title }}</a>
       <nav aria-label="Chính">
+        <a href="{{ get_url(path='@/posts/_index.md') }}">Bài viết</a>
         <a href="{{ get_url(path='@/tools.md') }}">Công cụ</a>
         <a href="{{ get_url(path='tags') }}">Thẻ</a>
         <a href="{{ get_url(path='@/about.md') }}">Giới thiệu</a>
