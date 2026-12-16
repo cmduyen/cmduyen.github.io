@@ -4,9 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F6F4F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191817" media="(prefers-color-scheme: dark)">
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+  <link rel="icon" type="image/svg+xml" href="{{ get_url(path='favicon.svg') }}">
+  <link rel="canonical" href="{% block canonical %}{{ current_url | default(value=config.base_url) }}{% endblock canonical %}">
+  <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:type" content="{% block og_type %}website{% endblock og_type %}">
+  <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock og_title %}">
+  <meta property="og:description" content="{% block og_description %}{{ config.description }}{% endblock og_description %}">
+  <meta property="og:url" content="{% block og_url %}{{ current_url | default(value=config.base_url) }}{% endblock og_url %}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@cmduyeen">
+  <meta name="twitter:title" content="{% block tw_title %}{{ config.title }}{% endblock tw_title %}">
+  <meta name="twitter:description" content="{% block tw_description %}{{ config.description }}{% endblock tw_description %}">
   <link rel="alternate" type="application/rss+xml" title="{{ config.title }}" href="{{ get_url(path='rss.xml') }}">
+  {% block structured_data %}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"{{ config.title }}","url":"{{ config.base_url }}","description":"{{ config.description }}","inLanguage":"vi"}</script>
+  {% endblock structured_data %}
   <style>
     :root {
       --bg: #F6F4F0;

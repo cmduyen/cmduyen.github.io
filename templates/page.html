@@ -1,6 +1,18 @@
 {% extends "base.html" %}
 {% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
 {% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+{% block og_type %}{% if page.date %}article{% else %}website{% endif %}{% endblock og_type %}
+{% block og_title %}{{ page.title }} · {{ config.title }}{% endblock og_title %}
+{% block og_description %}{{ page.description | default(value=config.description) }}{% endblock og_description %}
+{% block tw_title %}{{ page.title }} · {{ config.title }}{% endblock tw_title %}
+{% block tw_description %}{{ page.description | default(value=config.description) }}{% endblock tw_description %}
+{% block structured_data %}
+{% if page.date %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | json_encode | safe }},"description":{{ page.description | default(value=config.description) | json_encode | safe }},"datePublished":"{{ page.date | date(format='%Y-%m-%d') }}","url":"{{ page.permalink }}","inLanguage":"vi","author":{"@type":"Person","name":"{{ config.extra.author }}","url":"{{ config.extra.github }}"}}</script>
+{% else %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":{{ page.title | json_encode | safe }},"description":{{ page.description | default(value=config.description) | json_encode | safe }},"url":"{{ page.permalink }}","inLanguage":"vi"}</script>
+{% endif %}
+{% endblock structured_data %}
 {% block progress %}{% if page.date %}<div class="progress-bar" id="progress-bar" aria-hidden="true"></div>{% endif %}{% endblock progress %}
 
 {% block content %}
