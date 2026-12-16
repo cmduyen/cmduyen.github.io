@@ -1,0 +1,10 @@
+public/
+publish.ps1
+.env
+.env.*
+*.key
+*.pem
+*.bak
+*secret*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,36 @@
+base_url = "https://cmduyen.github.io"
+title = "cmduyeen"
+description = "Ghi chú và bài viết của cmduyeen."
+default_language = "vi"
+compile_sass = false
+build_search_index = true
+generate_feeds = true
+feed_filenames = ["rss.xml"]
+minify_html = true
+
+taxonomies = [
+    { name = "tags", feed = true },
+]
+
+[search]
+include_title = true
+include_description = true
+include_path = true
+include_content = false
+index_format = "fuse_json"
+
+[markdown]
+smart_punctuation = false
+external_links_target_blank = true
+external_links_no_follow = true
+external_links_no_referrer = true
+github_alerts = true
+
+[markdown.highlighting]
+light_theme = "github-light"
+dark_theme = "github-dark"
+
+[extra]
+author = "cmduyeen"
+github = "https://github.com/cmduyen"
+x = "https://x.com/cmduyeen"

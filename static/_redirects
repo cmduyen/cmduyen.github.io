@@ -1,0 +1,3 @@
+# Cloudflare Pages 301 Redirects
+# Ví dụ khi đổi tên miền hoặc chuyển đường dẫn cũ:
+# /duong-dan-cu/*  /posts/:splat  301

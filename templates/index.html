@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set posts = get_section(path="posts/_index.md") %}
+<section class="group">
+  <div class="group-head">
+    <h2><span class="dot dot-post" aria-hidden="true"></span>Bài viết</h2>
+    <a href="{{ get_url(path='@/posts/_index.md') }}">Tất cả →</a>
+  </div>
+  {% if posts.pages | length > 0 %}
+  <ul class="list">
+    {% for page in posts.pages %}{% if loop.index0 < 12 %}
+    <li>
+      <time class="date" datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
+      <a class="title" href="{{ page.permalink }}">{{ page.title }}</a>
+    </li>
+    {% endif %}{% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">—</p>
+  {% endif %}
+</section>
+
+<section class="group">
+  <div class="group-head">
+    <h2><span class="dot dot-note" aria-hidden="true"></span>Công cụ</h2>
+    <a href="{{ get_url(path='@/tools.md') }}">Xem tất cả →</a>
+  </div>
+  <div class="tool-grid">
+    <a class="tool-card" href="/posts/cach-tao-blog-toi-gian-sieu-toc-voi-zola/">
+      <div class="tool-top">
+        <span class="tool-name">cmduyeen Blog</span>
+        <span class="tool-badge">Zola</span>
+      </div>
+      <p>Blog tĩnh tối giản Serein, build 30ms, CSS nội tuyến.</p>
+    </a>
+    <a class="tool-card" href="{{ get_url(path='@/tools.md') }}">
+      <div class="tool-top">
+        <span class="tool-name">Serein Dotfiles</span>
+        <span class="tool-badge">pwsh · nvim</span>
+      </div>
+      <p>Terminal lazy-load & Neovim WSL2 khởi động 22ms.</p>
+    </a>
+  </div>
+</section>
+{% endblock content %}

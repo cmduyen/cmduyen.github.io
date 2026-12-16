@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+{% block progress %}{% if page.date %}<div class="progress-bar" id="progress-bar" aria-hidden="true"></div>{% endif %}{% endblock progress %}
+
+{% block content %}
+<article>
+  {% if page.date or page.taxonomies.tags %}
+  <div class="article-head">
+    <h1>{{ page.title }}</h1>
+    <div class="meta">
+      {% if page.date %}
+      <time datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
+      <span>· {{ page.reading_time }} phút đọc</span>
+      {% endif %}
+      {% if page.taxonomies.tags %}
+      <div class="tags">
+        {% for tag in page.taxonomies.tags %}
+        <a class="tag" href="{{ get_taxonomy_url(kind='tags', name=tag) }}">#{{ tag }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% else %}
+  <h1>{{ page.title }}</h1>
+  {% endif %}
+
+  {% if page.date and page.toc | length > 1 %}
+  <details class="toc">
+    <summary>Mục lục ({{ page.toc | length }})</summary>
+    <ul>
+      {% for h1 in page.toc %}
+      <li>
+        <a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
+        {% if h1.children | length > 0 %}
+        <ul>
+          {% for h2 in h1.children %}
+          <li><a href="{{ h2.permalink | safe }}">{{ h2.title }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+
+  {{ page.content | safe }}
+
+  {% if page.lower or page.higher %}
+  <nav class="post-nav" aria-label="Điều hướng bài viết">
+    {% if page.lower %}
+    <a href="{{ page.lower.permalink }}">
+      <span class="nav-kicker">← Bài trước</span>
+      <span>{{ page.lower.title }}</span>
+    </a>
+    {% else %}<span></span>{% endif %}
+    {% if page.higher %}
+    <a class="nav-next" href="{{ page.higher.permalink }}">
+      <span class="nav-kicker">Bài sau →</span>
+      <span>{{ page.higher.title }}</span>
+    </a>
+    {% endif %}
+  </nav>
+  {% endif %}
+</article>
+{% endblock content %}

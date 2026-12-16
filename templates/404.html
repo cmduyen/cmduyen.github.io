@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}404 · {{ config.title }}{% endblock title %}
+
+{% block content %}
+<h1>404</h1>
+<p class="intro">Trang bạn tìm không tồn tại. <a href="{{ get_url(path='/') }}">Quay về trang chủ →</a></p>
+{% endblock content %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Thẻ · {{ config.title }}{% endblock title %}
+
+{% block content %}
+<h1>Thẻ (Tags)</h1>
+<div class="tags">
+  {% for term in terms %}
+  <a class="tag" href="{{ term.permalink }}">#{{ term.name }} ({{ term.pages | length }})</a>
+  {% endfor %}
+</div>
+{% endblock content %}
