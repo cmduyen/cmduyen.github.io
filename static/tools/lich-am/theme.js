@@ -1,0 +1,1 @@
+(()=>{try{const t=localStorage.getItem("dyn-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}else{const d=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",d)}}catch(_){document.documentElement.setAttribute("data-theme","light")}})();

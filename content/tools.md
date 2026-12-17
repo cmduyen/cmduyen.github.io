@@ -23,12 +23,12 @@ Những công cụ và sản phẩm nhỏ tôi tự xây dựng để phục v�
     <p>Hệ thống cấu hình Terminal PowerShell lazy-load 0ms, Neovim WSL2 (22ms) và workflow Second Brain.</p>
   </a>
 
-  <a class="tool-card" href="https://github.com/cmduyen" target="_blank" rel="noopener noreferrer">
+  <a class="tool-card" href="/tools/lich-am/">
     <div class="tool-top">
       <span class="tool-name">Lịch Âm Việt Nam</span>
-      <span class="tool-badge">Web · Đang phát triển</span>
+      <span class="tool-badge">Web Studio · Dùng ngay</span>
     </div>
-    <p>Ứng dụng tra cứu âm lịch tối giản, chạy nhẹ và tập trung vào trải nghiệm xem nhanh.</p>
+    <p>Tra cứu âm lịch GMT+7, thêm ngày giỗ/sinh nhật âm lịch và xuất lịch `.ics` ngay trên trình duyệt.</p>
   </a>
 
   <a class="tool-card" href="https://github.com/cmduyen" target="_blank" rel="noopener noreferrer">
