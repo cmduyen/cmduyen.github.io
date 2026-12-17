@@ -1,21 +1,16 @@
 +++
 title = "Giới thiệu"
+description = "Giới thiệu về Dyn và Blog Cmduyeen"
 path = "about"
 +++
+## Về mình
 
-## Về tôi
+Chào, mình là **Dyn**. Mình sống theo chủ nghĩa tối giản và thích diy mọi thứ mình thích.
 
-Tôi là người sống theo chủ nghĩa tối giản và luôn tò mò học hỏi về mọi thứ. Blog này là nơi lưu giữ ghi chú ngắn và các bài viết chuyên sâu về những thứ tôi đã tìm hiểu và xây dựng.
+Song mình cũng là người tò mò thích học và hành những thứ mới lạ. Blog này sẽ là nơi ghi chú nhưng thứ mình tìm hiểu được, nó được viết qua [Zola](https://www.getzola.org/) và [Cloudflare](https://www.cloudflare.com/) theo theme tốt cho mắt Serein (nếu muốn tạo blog tương tự bạn có thể tham khảo [tại đây](link-baiviethd))
 
-Blog được dựng bằng [Zola](https://www.getzola.org/) (Rust), bố cục 1 cột `66ch`, phông chữ hệ thống và CSS nội tuyến để tối đa hóa tốc độ tải trang. Xem cách tôi dựng blog này [tại đây](/posts/cach-tao-blog-toi-gian-sieu-toc-voi-zola/).
+## Kết nối với mình
 
-## Tìm tôi
-
-- GitHub: [github.com/cmduyen](https://github.com/cmduyen)
-- X: [x.com/cmduyeen](https://x.com/cmduyeen)
-
-## Sở thích
-
-- Đọc sách và ghi chú lại những ý cốt lõi.
-- Tự động hóa và xây dựng những công cụ nhỏ phục vụ cuộc sống hàng ngày.
-- Tự học nhiều chủ đề để giữ đầu óc linh hoạt: lập trình, viết lách, toán học & nấu ăn.
+* **GitHub:** [github.com/cmduyen](https://github.com/cmduyen)
+* **X (Twitter):** [x.com/cmduyeen](https://x.com/cmduyeen)
+* **Ủng hộ:** [ko-fi.com/cmduyeen](https://ko-fi.com/cmduyeen)
