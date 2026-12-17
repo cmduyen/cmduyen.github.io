@@ -1,18 +1,18 @@
 +++
 title = "Công cụ"
 path = "tools"
-description = "Các công cụ và sản phẩm nhỏ do cmduyeen xây dựng."
+description = "Các công cụ nhỏ do mình tự xây dựng để phục vụ công việc và cuộc sống hàng ngày."
 +++
 
-Những công cụ và sản phẩm nhỏ tôi tự xây dựng để phục vụ công việc và cuộc sống hàng ngày.
+Những công cụ nhỏ mình tự làm để cắt bỏ thao tác thừa trong công việc và cuộc sống hàng ngày.
 
 <div class="tool-grid">
-  <a class="tool-card" href="/posts/cach-tao-blog-toi-gian-sieu-toc-voi-zola/">
+  <a class="tool-card" href="/tools/lich-am/">
     <div class="tool-top">
-      <span class="tool-name">cmduyeen Blog</span>
-      <span class="tool-badge">Zola · Rust</span>
+      <span class="tool-name">Lịch Âm Việt Nam</span>
+      <span class="tool-badge">Web Tool · Dùng ngay</span>
     </div>
-    <p>Blog tĩnh tối giản 1 cột 76ch, bảng màu Serein, CSS nội tuyến và tìm kiếm không thư viện ngoài.</p>
+    <p>Tra cứu âm lịch GMT+7, thêm ngày giỗ/sinh nhật âm lịch và xuất lịch `.ics` ngay trên trình duyệt.</p>
   </a>
 
   <a class="tool-card" href="https://github.com/cmduyen" target="_blank" rel="noopener noreferrer">
@@ -20,15 +20,7 @@ Những công cụ và sản phẩm nhỏ tôi tự xây dựng để phục v�
       <span class="tool-name">Serein Dotfiles</span>
       <span class="tool-badge">pwsh · Neovim</span>
     </div>
-    <p>Hệ thống cấu hình Terminal PowerShell lazy-load 0ms, Neovim WSL2 (22ms) và workflow Second Brain.</p>
-  </a>
-
-  <a class="tool-card" href="/tools/lich-am/">
-    <div class="tool-top">
-      <span class="tool-name">Lịch Âm Việt Nam</span>
-      <span class="tool-badge">Web Studio · Dùng ngay</span>
-    </div>
-    <p>Tra cứu âm lịch GMT+7, thêm ngày giỗ/sinh nhật âm lịch và xuất lịch `.ics` ngay trên trình duyệt.</p>
+    <p>Bộ cấu hình Terminal PowerShell lazy-load, Neovim WSL2 (22ms) và quy trình viết/quản lý ghi chú.</p>
   </a>
 
   <a class="tool-card" href="https://github.com/cmduyen" target="_blank" rel="noopener noreferrer">
