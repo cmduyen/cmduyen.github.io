@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Serein Minimalist Design System — Shared Theme for cmduyeen.tech Web Tools
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --bg: #F6F4F0;
+  --surface: #EDE8E1;
+  --surface-2: #E6DFD6;
+  --border: #DDD5CA;
+  --border-strong: #C5BBB0;
+  --fg: #302D2A;
+  --muted: #5E5850;
+  --accent: #9E525E;
+  --accent-hover: #83414B;
+  --accent-soft: rgba(158, 82, 94, 0.11);
+  --on-accent: #F6F4F0;
+  --blue: #4D627A;
+  --green: #4F654B;
+  --yellow: #796019;
+  --cyan: #39686A;
+  --red: #A6443E;
+  --shadow-sm: 0 1px 2px rgba(48, 45, 42, 0.05);
+  --shadow-md: 0 6px 20px rgba(48, 45, 42, 0.08);
+  --font-sans: "OpenMono Nerd", "OpenMono", ui-rounded, "SF Pro Rounded", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "OpenMono Nerd", "OpenMono", ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, Menlo, monospace;
+
+  /* Compatibility aliases for Web Studio & future tools */
+  --bg-void: var(--bg);
+  --bg-surface: var(--surface);
+  --bg-elevated: var(--surface-2);
+  --border-subtle: var(--border);
+  --text-primary: var(--fg);
+  --text-secondary: var(--muted);
+  --text-muted: var(--muted);
+  --accent-emerald: var(--accent);
+  --accent-emerald-hover: var(--accent-hover);
+  --accent-emerald-soft: var(--accent-soft);
+  --accent-cyan: var(--green);
+  --accent-cyan-soft: rgba(79, 101, 75, 0.12);
+  --header-bg: rgba(246, 244, 240, 0.94);
+  --grid-dot: transparent;
+  --shadow-card: var(--shadow-sm);
+  --shadow-btn: none;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --panel: var(--surface);
+  --text: var(--fg);
+  --code-bg: var(--surface-2);
+  --shadow: var(--shadow-sm);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #191817;
+    --surface: #22201E;
+    --surface-2: #2A2725;
+    --border: #34302C;
+    --border-strong: #4A443F;
+    --fg: #DDD8CE;
+    --muted: #9E978E;
+    --accent: #D99CA5;
+    --accent-hover: #E5B3BA;
+    --accent-soft: rgba(217, 156, 165, 0.14);
+    --on-accent: #191817;
+    --blue: #98A9BD;
+    --green: #9FAE94;
+    --yellow: #CDB582;
+    --cyan: #8FAFAA;
+    --red: #DEA099;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --accent-cyan-soft: rgba(159, 174, 148, 0.14);
+    --header-bg: rgba(25, 24, 23, 0.94);
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #191817;
+  --surface: #22201E;
+  --surface-2: #2A2725;
+  --border: #34302C;
+  --border-strong: #4A443F;
+  --fg: #DDD8CE;
+  --muted: #9E978E;
+  --accent: #D99CA5;
+  --accent-hover: #E5B3BA;
+  --accent-soft: rgba(217, 156, 165, 0.14);
+  --on-accent: #191817;
+  --blue: #98A9BD;
+  --green: #9FAE94;
+  --yellow: #CDB582;
+  --cyan: #8FAFAA;
+  --red: #DEA099;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --accent-cyan-soft: rgba(159, 174, 148, 0.14);
+  --header-bg: rgba(25, 24, 23, 0.94);
+}

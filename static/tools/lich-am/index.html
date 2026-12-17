@@ -38,80 +38,8 @@
   }
   </script>
   <script src="/tools/lich-am/theme.js"></script>
+  <link rel="stylesheet" href="/tools/serein-tool.css" />
   <style>
-    /* ==========================================================================
-       Stardew Valley Cozy Engineering Design System (~/dyn)
-       ========================================================================== */
-    :root {
-      color-scheme: light;
-      --bg-void: #f7eed6;
-      --bg-surface: #fff8e7;
-      --bg-elevated: #efe0bc;
-      --border-subtle: #d6ba8a;
-      --border-strong: #8f563b;
-      --text-primary: #3e2723;
-      --text-secondary: #5d4037;
-      --text-muted: #795548;
-      --accent-emerald: #2e6f28;
-      --accent-emerald-hover: #23581e;
-      --accent-emerald-soft: rgba(46, 111, 40, 0.12);
-      --accent-cyan: #92400e;
-      --accent-cyan-soft: rgba(146, 64, 14, 0.12);
-      --header-bg: rgba(247, 238, 214, 0.94);
-      --grid-dot: rgba(143, 86, 59, 0.14);
-      --shadow-card: 3px 3px 0 rgba(143, 86, 59, 0.22);
-      --shadow-btn: 2px 2px 0 var(--border-strong);
-      --radius-sm: 4px;
-      --radius-md: 6px;
-      --radius-lg: 8px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-      --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-      /* Compatibility aliases */
-      --bg: var(--bg-void);
-      --panel: var(--bg-surface);
-      --border: var(--border-subtle);
-      --text: var(--text-primary);
-      --muted: var(--text-muted);
-      --accent: var(--accent-emerald);
-      --accent-hover: var(--accent-emerald-hover);
-      --accent-soft: var(--accent-emerald-soft);
-      --code-bg: var(--bg-elevated);
-      --shadow: var(--shadow-card);
-    }
-
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --bg-void: #1f1916;
-      --bg-surface: #2a221d;
-      --bg-elevated: #362c25;
-      --border-subtle: #5c4332;
-      --border-strong: #9c7151;
-      --text-primary: #f5ebd6;
-      --text-secondary: #d7c4a5;
-      --text-muted: #a69076;
-      --accent-emerald: #7ec850;
-      --accent-emerald-hover: #96d96c;
-      --accent-emerald-soft: rgba(126, 200, 80, 0.14);
-      --accent-cyan: #eab308;
-      --accent-cyan-soft: rgba(234, 179, 8, 0.14);
-      --header-bg: rgba(31, 25, 22, 0.94);
-      --grid-dot: rgba(156, 113, 81, 0.14);
-      --shadow-card: 3px 3px 0 rgba(0, 0, 0, 0.45);
-      --shadow-btn: 2px 2px 0 #000;
-
-      --bg: var(--bg-void);
-      --panel: var(--bg-surface);
-      --border: var(--border-subtle);
-      --text: var(--text-primary);
-      --muted: var(--text-muted);
-      --accent: var(--accent-emerald);
-      --accent-hover: var(--accent-emerald-hover);
-      --accent-soft: var(--accent-emerald-soft);
-      --code-bg: var(--bg-elevated);
-      --shadow: var(--shadow-card);
-    }
-
     * { box-sizing: border-box; }
 
     html {
@@ -121,11 +49,11 @@
 
     ::selection {
       background: var(--accent-emerald);
-      color: #fff8e7;
+      color: var(--on-accent);
     }
     [data-theme="dark"] ::selection {
       background: var(--accent-emerald);
-      color: #1f1916;
+      color: var(--on-accent);
     }
 
     body {
@@ -274,14 +202,14 @@
     .btn-primary {
       background: var(--accent-emerald);
       border-color: var(--accent-emerald);
-      color: #fff8e7;
+      color: var(--on-accent);
       box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
     }
 
     .btn-primary:hover {
       background: var(--accent-emerald-hover);
       border-color: var(--accent-emerald-hover);
-      color: #fff8e7;
+      color: var(--on-accent);
     }
 
     .btn-primary:active {
@@ -333,7 +261,7 @@
       height: 24px;
       border-radius: var(--radius-sm);
       background: var(--accent-emerald);
-      color: #fff8e7;
+      color: var(--on-accent);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -344,7 +272,7 @@
       box-shadow: 1px 1px 0 rgba(0,0,0,0.25);
     }
     [data-theme="dark"] .step-num {
-      color: #1f1916;
+      color: var(--on-accent);
     }
 
     main {
@@ -453,12 +381,12 @@
     .chip-toggle.active {
       border-color: var(--accent-emerald);
       background: var(--accent-emerald);
-      color: #fff8e7;
+      color: var(--on-accent);
       font-weight: 600;
       box-shadow: 1px 1px 0 rgba(0,0,0,0.2);
     }
     [data-theme="dark"] .chip-toggle.active {
-      color: #1f1916;
+      color: var(--on-accent);
     }
 
     .chip-toggle input { display: none; }
@@ -526,11 +454,11 @@
     .tab-btn.active {
       background: var(--accent-emerald);
       border-color: var(--accent-emerald);
-      color: #fff8e7;
+      color: var(--on-accent);
       box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
     }
     [data-theme="dark"] .tab-btn.active {
-      color: #1f1916;
+      color: var(--on-accent);
     }
 
     .tab-pane { display: none; flex: 1; flex-direction: column; min-height: 0; }
