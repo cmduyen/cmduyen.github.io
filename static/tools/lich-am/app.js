@@ -1,4 +1,14 @@
     // =========================================================================
+    // 0. Trusted Types helper (Strict CSP compatibility)
+    // =========================================================================
+    const htmlPolicy = window.trustedTypes
+      ? window.trustedTypes.createPolicy("licham-ui", { createHTML: (s) => s })
+      : null;
+    function setHtml(el, html) {
+      el.innerHTML = htmlPolicy ? htmlPolicy.createHTML(html) : html;
+    }
+
+    // =========================================================================
     // 1. Thuật toán Lịch Âm Việt Nam (Jean Meeus / Hồ Ngọc Đức)
     // =========================================================================
     const PI = Math.PI;
@@ -607,13 +617,13 @@
       const box = $("eventsPreview");
       const t = I18N[uiLang];
       if (!events.length) {
-        box.innerHTML = `<div class="event-row"><span>${t.noEventsFilter}</span></div>`;
+        setHtml(box, `<div class="event-row"><span>${t.noEventsFilter}</span></div>`);
         return;
       }
       const todayIso = fmtIso(new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate());
       const upcoming = events.filter((e) => fmtIso(e.y, e.m, e.d) >= todayIso);
       const list = (upcoming.length ? upcoming : events).slice(0, 80);
-      box.innerHTML = list.map((ev) => `
+      setHtml(box, list.map((ev) => `
         <div class="event-row">
           <div>
             <span class="event-date">${fmtIso(ev.y, ev.m, ev.d)}</span>
@@ -621,7 +631,7 @@
           </div>
           ${ev.tag ? `<span class="event-tag ${ev.tagClass || ''}">${escapeHtml(ev.tag)}</span>` : ""}
         </div>
-      `).join("");
+      `).join(""));
     }
 
     function escapeHtml(s) {
@@ -653,10 +663,10 @@
       const list = $("customEventList");
       const t = I18N[uiLang];
       if (!customEvents.length) {
-        list.innerHTML = `<div style="font-size:0.76rem;color:var(--text-muted);">${t.noCustomEvents}</div>`;
+        setHtml(list, `<div style="font-size:0.76rem;color:var(--text-muted);">${t.noCustomEvents}</div>`);
         return;
       }
-      list.innerHTML = customEvents.map((ev, idx) => `
+      setHtml(list, customEvents.map((ev, idx) => `
         <div class="custom-event-item">
           <div>
             <strong>${escapeHtml(ev.title)}</strong>
@@ -664,7 +674,7 @@
           </div>
           <button class="btn btn-sm" type="button" data-del="${idx}">✕</button>
         </div>
-      `).join("");
+      `).join(""));
       list.querySelectorAll("[data-del]").forEach((btn) => {
         btn.addEventListener("click", () => {
           customEvents.splice(parseInt(btn.dataset.del, 10), 1);
@@ -734,9 +744,9 @@
       $("downloadIcsTopBtn").textContent = t.downloadIcsTopBtn;
 
       // Steps
-      $("step1Text").innerHTML = t.step1;
-      $("step2Text").innerHTML = t.step2;
-      $("step3Text").innerHTML = t.step3;
+      setHtml($("step1Text"), t.step1);
+      setHtml($("step2Text"), t.step2);
+      setHtml($("step3Text"), t.step3);
 
       // Col 1
       $("col1Title").textContent = t.col1Title;
@@ -794,12 +804,12 @@
       $("tabCliBtn").textContent = t.tabCli;
       $("downloadIcsBtn").textContent = t.downloadIcsBtn;
       $("copyIcsBtn").textContent = t.copyIcsBtn;
-      $("noteIcs").innerHTML = t.noteIcs;
+      setHtml($("noteIcs"), t.noteIcs);
       $("lblFeedVi").textContent = t.lblFeedVi;
       $("lblFeedEn").textContent = t.lblFeedEn;
       $("lblFeedViMinimal").textContent = t.lblFeedViMinimal;
       $("lblFeedEnMinimal").textContent = t.lblFeedEnMinimal;
-      $("noteUrl").innerHTML = t.noteUrl;
+      setHtml($("noteUrl"), t.noteUrl);
       $("copyJsonBtn").textContent = t.copyJsonBtn;
       $("copyCliBtn").textContent = t.copyCliBtn;
 
@@ -809,8 +819,8 @@
       $("lblEventsPreview").textContent = t.lblEventsPreview;
 
       // Footer
-      $("footerDev").innerHTML = t.footerDev;
-      $("footerAlgo").innerHTML = t.footerAlgo;
+      setHtml($("footerDev"), t.footerDev);
+      setHtml($("footerAlgo"), t.footerAlgo);
       const bttBtn = $("back-to-top");
       if (bttBtn) {
         bttBtn.setAttribute("aria-label", t.backToTop);
