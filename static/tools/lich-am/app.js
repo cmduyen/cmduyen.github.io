@@ -447,9 +447,12 @@
       });
     }
 
+    function setTxt(id, val) { const el = $(id); if (el) el.textContent = val; }
+    function setVal(id, val) { const el = $(id); if (el) el.value = val; }
+
     function generateCalendar() {
       syncChipStyles();
-      const country = $("countrySelect").value;
+      const country = "VN";
       const lang = $("langSelect").value;
       const content = $("contentSelect").value;
       const holidayType = $("holidayTypeSelect").value;
@@ -581,28 +584,9 @@
 
       lastIcsText = lines.join("\r\n") + "\r\n";
 
-      $("icsSizeLabel").textContent = `${events.length} ${t.icsEventsCount}`;
-      $("previewCountLabel").textContent = `${events.length} ${t.previewItemsCount}`;
-      $("icsPreview").textContent = lastIcsText.slice(0, 6000) + (lastIcsText.length > 6000 ? t.truncated : "");
-
-      // Update JSON & CLI pane
-      const cfg = {
-        country,
-        language: lang,
-        content,
-        start_year: startY,
-        end_year: endY,
-        lunar_days: selectedLunarDays,
-        holiday_types: holidayType === "none" ? [] : holidayType.split(","),
-      };
-      $("cliPreview").textContent =
-        t.cliComment1 +
-        JSON.stringify(cfg, null, 2) +
-        t.cliComment2 +
-        `git clone https://github.com/cmduyen/lich-am-viet-nam.git\n` +
-        `cd lich-am-viet-nam\n` +
-        `pip install -r requirements.txt\n` +
-        `python main.py --config calendar.config.json`;
+      const sizeKb = (new Blob([lastIcsText]).size / 1024).toFixed(1);
+      setTxt("icsSizeLabel", `${sizeKb} KB`);
+      setTxt("previewCountLabel", `${events.length} ${t.previewItemsCount}`);
 
       renderEventsPreview(events);
     }
@@ -640,7 +624,7 @@
 
     function updateTodayAndLookup() {
       const now = new Date();
-      const tz = TZ_MAP[$("countrySelect").value] || 7;
+      const tz = 7;
       const lunarToday = convertSolar2Lunar(now.getDate(), now.getMonth() + 1, now.getFullYear(), tz);
       const t = I18N[uiLang];
       $("todayLunarText").textContent =
@@ -736,48 +720,54 @@
       } catch (e) {}
       const t = I18N[uiLang];
 
-      // Header & actions
-      $("langSwitchBtn").textContent = t.langSwitchBtn;
-      $("uiTitle").textContent = t.uiTitle;
-      $("uiSubtitle").textContent = t.uiSubtitle;
-      $("kofiLinkBtn").textContent = t.kofiLinkBtn;
-      $("downloadIcsTopBtn").textContent = t.downloadIcsTopBtn;
+      // Header & Page Head
+      document.documentElement.lang = uiLang;
+      setTxt("navToolsLink", uiLang === "en" ? "Tools" : "Công cụ");
+      setTxt("langSwitchBtn", uiLang === "en" ? "VI" : "EN");
+      setTxt("uiTitle", uiLang === "en" ? "Vietnamese Lunar Calendar" : "Lịch Âm Việt Nam");
+      setTxt("uiSubtitle", uiLang === "en"
+        ? "Look up Vietnamese lunar dates (GMT+7), copy auto-updating .ics feeds, or export a custom calendar."
+        : "Tra cứu ngày âm lịch chuẩn Việt Nam (GMT+7), lấy link đăng ký tự động hoặc tạo file .ics cá nhân.");
 
-      // Steps
-      setHtml($("step1Text"), t.step1);
-      setHtml($("step2Text"), t.step2);
-      setHtml($("step3Text"), t.step3);
+      // Section 1: Lookup
+      setTxt("sec1Title", uiLang === "en" ? "1. Today & Quick Lookup" : "1. Hôm nay & Tra cứu nhanh");
+      setTxt("lblLookupDate", uiLang === "en" ? "Solar → Lunar:" : "Đổi ngày Dương → Âm:");
 
-      // Col 1
-      $("col1Title").textContent = t.col1Title;
-      $("resetBtn").textContent = t.resetBtn;
-      $("lblCalName").textContent = t.lblCalName;
+      // Section 2: URL Feeds
+      setTxt("sec2Title", uiLang === "en" ? "2. Auto-Updating Feeds (URL)" : "2. Đăng ký lịch tự động (URL)");
+      setTxt("lblFeedVi", uiLang === "en" ? "Vietnamese — Full Daily (365 days)" : "Đầy đủ 365 ngày (Tiếng Việt)");
+      setTxt("lblFeedViMinimal", uiLang === "en" ? "Vietnamese — Minimal (Holidays, 1st & 15th)" : "Tối giản — Lễ, Tết, Mùng 1 & Rằm (Tiếng Việt)");
+      setTxt("lblFeedEn", "English — Full Daily (365 days)");
+      setTxt("lblFeedEnMinimal", "English — Minimal (Holidays, 1st & 15th)");
+      setTxt("noteUrl", uiLang === "en"
+        ? "Paste one URL into Google Calendar (From URL), Apple Calendar, or Outlook for automatic yearly updates."
+        : "Dán 1 đường link vào Google Calendar (Thêm từ URL), Apple Calendar hoặc Outlook để tự động cập nhật hằng năm.");
+
+      // Section 3: Customizer
+      setTxt("sec3Title", uiLang === "en" ? "3. Customize & Export .ics" : "3. Tùy chỉnh & Xuất file .ics");
+      setTxt("resetBtn", t.resetBtn);
+      setTxt("lblCalName", t.lblCalName);
       if ($("calName").value === "Lịch Âm Việt Nam (Tùy chỉnh)" || $("calName").value === "Vietnamese Lunar Calendar (Custom)") {
         $("calName").value = t.defaultCalName;
       }
-      $("lblCountry").textContent = t.lblCountry;
-      Array.from($("countrySelect").options).forEach((opt) => {
-        if (t.countries[opt.value]) opt.textContent = t.countries[opt.value];
-      });
 
-      $("lblLang").textContent = t.lblLang;
+      setTxt("lblLang", uiLang === "en" ? "Event Language" : "Ngôn ngữ sự kiện");
       $("langSelect").value = uiLang;
 
-      $("lblContent").textContent = t.lblContent;
+      setTxt("lblContent", t.lblContent);
       Array.from($("contentSelect").options).forEach((opt) => {
         if (t.contents[opt.value]) opt.textContent = t.contents[opt.value];
       });
 
-      $("lblHolidayType").textContent = t.lblHolidayType;
+      setTxt("lblHolidayType", t.lblHolidayType);
       Array.from($("holidayTypeSelect").options).forEach((opt) => {
         if (t.holidayTypes[opt.value]) opt.textContent = t.holidayTypes[opt.value];
       });
 
-      $("lblStartYear").textContent = t.lblStartYear;
-      $("lblEndYear").textContent = t.lblEndYear;
-      $("lblLunarDays").textContent = t.lblLunarDays;
+      setTxt("lblStartYear", t.lblStartYear);
+      setTxt("lblEndYear", t.lblEndYear);
+      setTxt("lblLunarDays", t.lblLunarDays);
 
-      // Chips
       document.querySelectorAll("#lunarDaysChips .chip-toggle").forEach((lbl) => {
         const cb = lbl.querySelector("input");
         const span = lbl.querySelector(".chip-label");
@@ -786,7 +776,7 @@
         }
       });
 
-      $("lblCustomEvents").textContent = t.lblCustomEvents;
+      setTxt("lblCustomEvents", uiLang === "en" ? "Custom Dates (anniversaries, lunar birthdays)" : "Thêm ngày riêng (giỗ, sinh nhật âm lịch)");
       $("customTitle").placeholder = t.customTitlePlaceholder;
       Array.from($("customCalType").options).forEach((opt) => {
         if (t.customCalTypes[opt.value]) opt.textContent = t.customCalTypes[opt.value];
@@ -795,53 +785,21 @@
       $("customDay").placeholder = t.customDayPlaceholder;
       $("customMonth").title = t.customMonthPlaceholder;
       $("customMonth").placeholder = t.customMonthPlaceholder;
-      $("addCustomBtn").textContent = t.addCustomBtn;
+      setTxt("addCustomBtn", t.addCustomBtn);
 
-      // Col 2
-      $("col2Title").textContent = t.col2Title;
-      $("tabIcsBtn").textContent = t.tabIcs;
-      $("tabUrlBtn").textContent = t.tabUrl;
-      $("tabCliBtn").textContent = t.tabCli;
-      $("downloadIcsBtn").textContent = t.downloadIcsBtn;
-      $("copyIcsBtn").textContent = t.copyIcsBtn;
-      setHtml($("noteIcs"), t.noteIcs);
-      $("lblFeedVi").textContent = t.lblFeedVi;
-      $("lblFeedEn").textContent = t.lblFeedEn;
-      $("lblFeedViMinimal").textContent = t.lblFeedViMinimal;
-      $("lblFeedEnMinimal").textContent = t.lblFeedEnMinimal;
-      setHtml($("noteUrl"), t.noteUrl);
-      $("copyJsonBtn").textContent = t.copyJsonBtn;
-      $("copyCliBtn").textContent = t.copyCliBtn;
-
-      // Col 3
-      $("col3Title").textContent = t.col3Title;
-      $("lblLookupDate").textContent = t.lblLookupDate;
-      $("lblEventsPreview").textContent = t.lblEventsPreview;
+      setTxt("downloadIcsBtn", t.downloadIcsBtn);
+      setTxt("copyIcsBtn", t.copyIcsBtn);
+      setTxt("lblEventsPreview", uiLang === "en" ? "Upcoming Events Preview" : "Xem trước sự kiện sắp tới");
 
       // Footer
-      setHtml($("footerDev"), t.footerDev);
-      setHtml($("footerAlgo"), t.footerAlgo);
-      const bttBtn = $("back-to-top");
-      if (bttBtn) {
-        bttBtn.setAttribute("aria-label", t.backToTop);
-        bttBtn.setAttribute("title", t.backToTop);
-      }
+      setHtml($("footerDev"), '<a href="https://cmduyeen.tech/">cmduyeen.tech</a> · <a href="https://github.com/cmduyen/lich-am-viet-nam" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a> · <a href="https://ko-fi.com/cmduyeen" target="_blank" rel="noopener noreferrer">Ko-fi</a>');
+      setTxt("footerAlgo", uiLang === "en" ? "Astronomical GMT+7 (1900–2099)" : "Thuật toán thiên văn GMT+7 (1900–2099)");
 
       updateThemeIcon();
       renderCustomEvents();
       updateTodayAndLookup();
       generateCalendar();
     }
-
-    // Tabs
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        $(btn.dataset.tab).classList.add("active");
-      });
-    });
 
     // Events
     $("addCustomBtn").addEventListener("click", () => {
@@ -856,9 +814,11 @@
       generateCalendar();
     });
 
-    ["calName", "countrySelect", "contentSelect", "holidayTypeSelect", "startYear", "endYear"].forEach((id) => {
-      $(id).addEventListener("input", () => { updateTodayAndLookup(); generateCalendar(); });
-      $(id).addEventListener("change", () => { updateTodayAndLookup(); generateCalendar(); });
+    ["calName", "contentSelect", "holidayTypeSelect", "startYear", "endYear"].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener("input", () => { updateTodayAndLookup(); generateCalendar(); });
+      el.addEventListener("change", () => { updateTodayAndLookup(); generateCalendar(); });
     });
 
     $("langSelect").addEventListener("change", (e) => {
@@ -875,16 +835,7 @@
 
     $("lookupDate").addEventListener("change", updateTodayAndLookup);
     $("downloadIcsBtn").addEventListener("click", downloadIcs);
-    $("downloadIcsTopBtn").addEventListener("click", downloadIcs);
     $("copyIcsBtn").addEventListener("click", () => copyText(lastIcsText, $("copyIcsBtn")));
-    $("copyJsonBtn").addEventListener("click", () => {
-      const txt = $("cliPreview").textContent.split("# 2.")[0].replace(I18N[uiLang].cliComment1, "").trim();
-      copyText(txt, $("copyJsonBtn"));
-    });
-    $("copyCliBtn").addEventListener("click", () => {
-      const txt = $("cliPreview").textContent.split(I18N[uiLang].cliComment2)[1] || "";
-      copyText(txt.trim(), $("copyCliBtn"));
-    });
     document.querySelectorAll("[data-copy]").forEach((btn) => {
       btn.addEventListener("click", () => copyText($(btn.dataset.copy).value, btn));
     });
@@ -892,7 +843,6 @@
     $("resetBtn").addEventListener("click", () => {
       const y = new Date().getFullYear();
       $("calName").value = I18N[uiLang].defaultCalName;
-      $("countrySelect").value = "VN";
       $("langSelect").value = uiLang;
       $("contentSelect").value = "observances";
       $("holidayTypeSelect").value = "lunar,solar";
@@ -907,25 +857,11 @@
       generateCalendar();
     });
 
-    // Language switch button
     $("langSwitchBtn").addEventListener("click", () => {
       applyUiLanguage(uiLang === "vi" ? "en" : "vi");
     });
 
-    // Theme switch button
     $("themeSwitchBtn")?.addEventListener("click", toggleTheme);
-
-    // Back to top scroll listener
-    window.addEventListener("scroll", () => {
-      const btn = $("back-to-top");
-      if (btn) {
-        btn.classList.toggle("visible", window.scrollY > 280);
-      }
-    }, { passive: true });
-
-    $("back-to-top")?.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
 
     // Init
     (function init() {
