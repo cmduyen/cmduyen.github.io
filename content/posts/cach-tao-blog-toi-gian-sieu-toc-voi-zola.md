@@ -1,19 +1,18 @@
 +++
-title = "Cách tôi dựng blog tối giản siêu tốc với Zola và Cloudflare Pages"
+title = "Cách mình build blog cá nhân cmduyeen.tech siêu tối giản."
 date = 2026-12-16
-description = "Hướng dẫn dựng blog tĩnh 1 cột 66ch, CSS nội tuyến, tự động sáng/tối theo hệ thống, build trong 26ms và host miễn phí trên Cloudflare Pages."
-[taxonomies]
-tags = ["blog", "zola", "minimalism", "cloudflare"]
+description = "Hướng dẫn dựng blog tĩnh 1 cột 76ch, CSS nội tuyến, tự động sáng/tối theo hệ thống, build dưới 150ms và host miễn phí trên Cloudflare Pages."
 +++
-**Tóm tắt (BLUF):** Blog này được dựng bằng **Zola** (viết bằng Rust, một file thực thi duy nhất), nhúng toàn bộ CSS nội tuyến, dùng phông chữ hệ thống, tự động theo chế độ sáng/tối của máy và triển khai miễn phí trên **Cloudflare Pages**. Thời gian build toàn trang chỉ **26 ms**, dung lượng mỗi trang HTML dưới **9 KB** và có **0 request CSS/font ngoài**.
+**Tóm tắt:** 
+Blog này được dựng bằng **Zola** (viết bằng Rust, một file thực thi duy nhất), nhúng toàn bộ CSS nội tuyến, dùng phông chữ hệ thống, tự động theo chế độ sáng/tối của máy và triển khai miễn phí trên **Cloudflare Pages**. Thời gian build toàn trang chỉ khoảng **90–140 ms**, tốc độ tải gần như tức thì và có **0 request CSS/font ngoài**. *(Xem thêm [vì sao mình chọn Zola](/posts/vi-sao-dung-zola/).)*
 
 ---
 
 ## 1. Vì sao chọn Zola thay vì Jekyll hay framework JS?
 
-Trước đây tôi dùng Jekyll (Ruby). Vấn đề thực tế là muốn chạy thử trên máy Windows phải cài cả Ruby/Bundler, build chậm và kéo theo nhiều file cấu hình rườm rà.
+Trước đây mình dùng [Jekyll](https://jekyllrb.com/) và [Hugo](https://gohugo.io/) để build blog cá nhân nhưng cảm thấy vẫn chưa ưng ý về vấn đề tốc độ tải trang và các sử dụng phưc tạp hóa của chúng.
 
-Chuyển sang **Zola** giải quyết triệt để chuyện đó:
+Nhưng sau khi chuyển sang [Zola](https://www.getzola.org/) mình đã giải quyết triệt để chuyện đó:
 
 - **1 file duy nhất:** Cài xong là chạy (`zola build` / `zola serve`), không cần `node_modules`, không cần Ruby hay Python.
 - **Tốc độ build tính bằng mili-giây:** Toàn bộ trang + RSS + Sitemap + Search index build xong trong khoảng 26 ms.
@@ -56,8 +55,8 @@ Tách nội dung thành **Bài viết** (phân tích kỹ, dài) và **Ghi chú*
 
 Thay vì tải file CSS rời hay Google Fonts (gây chặn hiển thị lúc mới mở trang), toàn bộ CSS được đặt thẳng trong thẻ `<style>` của `templates/base.html`:
 
-- **Chiều rộng đọc `66ch`:** Nằm đúng khoảng vàng `65ch–72ch` để mắt không bị mỏi khi quét ngang dòng.
-- **Phông chữ hệ thống:** Dùng `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif` và `ui-monospace` cho khối code → tải 0 KB font.
+- **Chiều rộng đọc `76ch`:** Nằm trong khoảng đọc thoải mái của mắt để không bị mỏi khi quét ngang dòng, đủ thoáng cho bảng so sánh và khối code.
+- **Phông chữ ưu tiên máy cục bộ:** Dùng `"OpenMono Nerd", "OpenMono"` kèm fallback tròn hệ thống (`ui-rounded`, `Segoe UI Variable`, `system-ui`) → tải 0 KB font ngoài.
 - **Tự động Sáng/Tối thuần CSS:** Không cần nút bấm chuyển theme hay script đọc `localStorage`, chỉ dùng:
 
 ```css
@@ -94,7 +93,7 @@ include_content = false
 index_format = "fuse_json"
 ```
 
-Trên giao diện, tôi dùng thẻ `<dialog>` có sẵn của HTML5 kết hợp khoảng 25 dòng JavaScript thuần. File `search_index.vi.json` **chỉ được tải khi người dùng bấm nút kính lúp hoặc gõ phím `/`** — nghĩa là lúc đọc bài bình thường, trình duyệt không tốn thêm bất kỳ byte dữ liệu nào.
+Trên giao diện, mình dùng thẻ `<dialog>` có sẵn của HTML5 kết hợp khoảng 25 dòng JavaScript thuần. File `search_index.vi.json` **chỉ được tải khi người dùng bấm nút kính lúp hoặc gõ phím `/`** — nghĩa là lúc đọc bài bình thường, trình duyệt không tốn thêm bất kỳ byte dữ liệu nào.
 
 ---
 
@@ -122,6 +121,6 @@ zola serve
 
 ## 6. Tự động hóa quy trình viết
 
-Tôi viết toàn bộ bản nháp bằng Markdown trong Neovim (Second Brain), sau đó chạy đúng 1 lệnh `pub <tên-bài>` trong PowerShell. Script tự chuyển frontmatter YAML sang TOML của Zola, chép ảnh đính kèm vào `static/images/`, chạy `zola build` để kiểm tra không có lỗi rồi mới commit và push lên GitHub.
+Mình viết toàn bộ bản nháp bằng [Markdown](https://en.wikipedia.org/wiki/Markdown) trong [Neovim](https://neovim.io/) ở Windows Terminal của mình, sau đó chạy đúng 1 lệnh `pub <tên-bài>` trong PowerShell. Script tự chuyển frontmatter YAML sang TOML của Zola, chép ảnh đính kèm vào `static/images/`, chạy `zola build` để kiểm tra không có lỗi rồi mới commit và push lên GitHub.
 
-Ít thành phần nhất có thể, ít bước nhất có thể — để phần năng lượng còn lại dành trọn cho việc viết.
+Ít thành phần nhất có thể, ít bước nhất có thể — để phần năng lượng còn lại dành trọn cho việc viết. Nếu bạn cũng muốn áp dụng cách thức tương tự của mình có thể xem ở bài hướng dẫn [ở đây](link-baihuongdan).
